@@ -1,0 +1,674 @@
+/* ══════════════════════════════════════════════
+   ADMIN PANEL STYLES — admin.css
+   Відповідає стилістиці основного сайту
+══════════════════════════════════════════════ */
+
+/* Шапка з кнопкою "Назад" */
+.header-admin-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+    white-space: nowrap;
+}
+
+.btn-back:hover {
+    background: rgba(255,255,255,0.25);
+    border-color: rgba(255,255,255,0.7);
+    transform: translateX(-3px);
+}
+
+/* ── КНОПКА АДМІНІСТРАТОРА (на головній) ─── */
+.main-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.admin-sidebar {
+    flex-shrink: 0;
+}
+
+.btn-admin {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 120px;
+    padding: 20px 12px;
+    background: var(--bg-panel);
+    color: var(--primary-dark);
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    line-height: 1.3;
+}
+
+.btn-admin:hover {
+    border-color: #6366f1;
+    color: #4f46e5;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(99,102,241,0.2);
+}
+
+.btn-admin-icon {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.btn-admin-text {
+    display: block;
+}
+
+/* Щоб панель вибору займала решту ширини */
+.main-layout .selection-panel {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+/* ── ПОВІДОМЛЕННЯ ─────────────────────────── */
+.admin-message {
+    padding: 16px 22px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 25px;
+    border-left: 6px solid;
+}
+
+.admin-message--success {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: #10b981;
+    color: #065f46;
+}
+
+.admin-message--error {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+/* ── СЕКЦІЇ З РОЗКРИТТЯМ ─────────────────── */
+.admin-section {
+    margin-bottom: 25px;
+}
+
+.admin-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.admin-section-header h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+}
+
+.toggle-icon {
+    font-size: 1rem;
+    color: var(--text-muted);
+    transition: transform 0.3s ease;
+}
+
+.toggle-icon.rotated { transform: rotate(-90deg); }
+
+.admin-section-body {
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+}
+
+.admin-section-body.collapsed {
+    max-height: 0 !important;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ── СІТКА ФОРМИ ─────────────────────────── */
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+}
+
+/* Поля форми в адмінці */
+.admin-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: 'Nunito', sans-serif;
+    color: var(--text-main);
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-input:focus {
+    border-color: #6366f1;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+}
+
+.admin-textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+/* Чекбокс */
+.admin-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.admin-checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #6366f1;
+    cursor: pointer;
+}
+
+/* ── ТАБЛИЦЯ КАТАЛОГУ ────────────────────── */
+.admin-catalog-table th { text-align: center; }
+.admin-catalog-table td { vertical-align: middle; }
+
+.badge-free {
+    display: inline-block;
+    background: rgba(16, 185, 129, 0.15);
+    color: #065f46;
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.rating-badge {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.no-logo {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+}
+
+/* ── КНОПКИ ДІЙ ──────────────────────────── */
+.actions-cell {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 14px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-edit {
+    background: rgba(99, 102, 241, 0.12);
+    color: #4338ca;
+    border: 1px solid rgba(99,102,241,0.25);
+}
+
+.btn-edit:hover {
+    background: rgba(99, 102, 241, 0.22);
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    background: rgba(239, 68, 68, 0.1);
+    color: #b91c1c;
+    border: 1px solid rgba(239,68,68,0.2);
+}
+
+.btn-delete:hover {
+    background: rgba(239, 68, 68, 0.2);
+    transform: translateY(-1px);
+}
+
+.btn-cancel {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+.btn-cancel:hover { background: #e2e8f0; }
+
+/* ── ФІЛЬТР ──────────────────────────────── */
+.admin-filter-select {
+    padding: 8px 14px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.admin-filter-select:focus {
+    border-color: #6366f1;
+    outline: none;
+}
+
+/* ── МОДАЛЬНЕ ВІКНО ──────────────────────── */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 10, 50, 0.6);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.modal-window {
+    background: #fff;
+    border-radius: 20px;
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 30px 20px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.modal-header h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+}
+
+.modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover { background: #e2e8f0; transform: rotate(90deg); }
+
+.modal-body { padding: 25px 30px; }
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid var(--border-color);
+}
+
+/* ── АДАПТИВНІСТЬ ─────────────────────────── */
+@media (max-width: 768px) {
+    .main-layout {
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+    }
+
+    .btn-admin {
+        width: 100%;
+        flex-direction: row;
+        padding: 14px 20px;
+        justify-content: flex-start;
+    }
+
+    .form-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid-2 [style*="span 2"] {
+        grid-column: span 1;
+    }
+
+    .actions-cell {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .modal-body { padding: 20px; }
+    .modal-header { padding: 20px; }
+
+    .header-admin-flex {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ══════════════════════════════════════════════
+   СТОРІНКА ЛОГІНУ
+══════════════════════════════════════════════ */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px 0 60px;
+}
+
+.login-panel {
+    width: 100%;
+    max-width: 460px;
+    text-align: center;
+    padding: 45px 40px;
+}
+
+.login-icon-wrap {
+    font-size: 3.5rem;
+    line-height: 1;
+    margin-bottom: 16px;
+}
+
+.login-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+.login-subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 28px;
+    line-height: 1.5;
+}
+
+.login-form { text-align: left; }
+
+.password-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    position: relative;
+}
+
+.password-wrap .admin-input {
+    border-radius: 10px 0 0 10px;
+    border-right: none;
+    flex: 1;
+}
+
+.toggle-pass {
+    padding: 11px 14px;
+    background: #fff;
+    border: 2px solid var(--border-color);
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s;
+    line-height: 1;
+}
+
+.toggle-pass:hover { background: #f1f5f9; }
+
+.login-back-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.login-back-link:hover { color: #4f46e5; }
+
+/* ══════════════════════════════════════════════
+   ШАПКА АДМІНКИ — кнопка виходу
+══════════════════════════════════════════════ */
+.header-admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border: 2px solid rgba(239, 68, 68, 0.35);
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-logout:hover {
+    background: rgba(239, 68, 68, 0.28);
+    border-color: rgba(239, 68, 68, 0.6);
+    color: #fff;
+}
+
+/* ══════════════════════════════════════════════
+   ДОДАТКОВІ ЕЛЕМЕНТИ ТАБЛИЦІ
+══════════════════════════════════════════════ */
+.catalog-count {
+    display: inline-block;
+    margin-left: 10px;
+    background: rgba(99,102,241,0.1);
+    color: #4338ca;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    vertical-align: middle;
+}
+
+.hw-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    background: #f8fafc;
+    padding: 1px 7px;
+    border-radius: 8px;
+    margin: 1px 0;
+}
+
+.table-link {
+    font-size: 0.78rem;
+    color: #6366f1;
+    text-decoration: none;
+    font-weight: 600;
+}
+.table-link:hover { text-decoration: underline; }
+
+/* ── Пробний період — рядок в формі ─── */
+.trial-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.trial-days-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.trial-days-input {
+    width: 90px !important;
+}
+
+.trial-days-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* ── Адаптивність: логін ─────────────── */
+@media (max-width: 480px) {
+    .login-panel { padding: 30px 20px; }
+    .login-title { font-size: 1.3rem; }
+}
+
+/* ══════════════════════════════════════════════
+   КНОПКА АДМІНКИ В ШАПЦІ (index.php)
+══════════════════════════════════════════════ */
+.header-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    position: relative;
+}
+
+.header-main-text {
+    flex: 1;
+    text-align: center;
+}
+
+.btn-admin-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.3;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+    flex-shrink: 0;
+    min-width: 88px;
+}
+
+.btn-admin-header:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.btn-admin-header-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+/* Прибираємо старий .main-layout щоб не конфліктував */
+.main-layout .selection-panel {
+    flex: unset;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+    .header-main {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .btn-admin-header {
+        flex-direction: row;
+        width: auto;
+        padding: 10px 20px;
+        gap: 10px;
+        font-size: 0.85rem;
+    }
+
+    .btn-admin-header-icon {
+        font-size: 1.3rem;
+    }
+}
